@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember Roastery — Fire-Roasted Craft Coffee</title>
+  <meta name="description" content="Fueled by fire. We roast our single-origin beans in custom wood-fired copper drums to unlock bold caramelized berry notes. Experience Ember.">
+  
+  <!-- SEO Open Graph -->
+  <meta property="og:title" content="Ember Roastery — Fire-Roasted Craft Coffee">
+  <meta property="og:description" content="We roast our single-origin beans in custom wood-fired copper drums to unlock bold caramelized berry notes.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            serif: ['Syne', 'sans-serif'],
+          },
+          colors: {
+            ember: {
+              charcoal: '#11100F',
+              lightBg: '#FAF9F6',
+              orange: '#E55825', /* Fire Ember Orange */
+              orangeDark: '#C23D0D',
+              copper: '#D49354', /* Warm Copper */
+              brown: '#2F1E1B',
+              ash: '#8F8E8B',
+              offWhite: '#FAF9F6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Local Business Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "Ember Roastery",
+      "image": "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=80",
+      "telephone": "+1 206 555 0122",
+      "url": "https://emberroastery.example.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1201 Pike St",
+        "addressLocality": "Seattle",
+        "postalCode": "98101",
+        "addressCountry": "US"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "06:30",
+        "closes": "21:00"
+      }
+    }
+  </script>
+</head>
+<body class="bg-ember-charcoal text-ember-offWhite dark:bg-ember-lightBg dark:text-ember-charcoal antialiased transition-colors duration-300 font-sans">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-ember-orange z-50 transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- Loading Screen -->
+  <div id="loader" class="fixed inset-0 bg-ember-charcoal dark:bg-ember-lightBg z-50 flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="w-12 h-12 border-4 border-ember-orange/20 border-t-ember-orange rounded-full animate-spin mb-4"></div>
+    <span class="font-serif text-2xl font-bold tracking-widest text-ember-orange uppercase">EMBER_ROASTERY</span>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" class="fixed bottom-6 right-6 left-6 md:left-auto md:w-96 bg-black border border-ember-orange/20 p-6 rounded shadow-xl z-40 transform translate-y-20 opacity-0 transition-all duration-500 flex flex-col gap-4 text-ember-offWhite">
+    <p class="text-xs leading-relaxed text-ember-ash font-light">Ember Roastery uses cookie logs to analyze roastery heat. Accept to proceed.</p>
+    <div class="flex gap-3 justify-end text-xs font-semibold uppercase tracking-wider">
+      <button id="declineCookies" class="px-4 py-2 hover:text-ember-orange transition">[DECLINE]</button>
+      <button id="acceptCookies" class="px-5 py-2 bg-ember-orange hover:bg-ember-orangeDark text-white transition rounded-none">[ACCEPT]</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="mainHeader" class="fixed top-0 w-full z-40 border-b border-white/5 transition-all duration-300 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- SVG Roaster drum flame -->
+        <svg class="w-8 h-8 text-ember-orange transition-transform duration-500 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 8c1.5 2 1.5 4.5 0 6.5s-2 2-2 3.5 1 2 2 2 2-1 2-2-1.5-2.5-2-3.5" stroke-dasharray="1.5" />
+        </svg>
+        <span class="font-serif text-lg tracking-wider font-extrabold text-ember-orange">EMBER</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-ember-offWhite/75 dark:text-ember-charcoal/75">
+        <a href="#about" class="hover:text-ember-orange transition">// STORY</a>
+        <a href="#menu" class="hover:text-ember-orange transition">// MENU</a>
+        <a href="#quiz" class="hover:text-ember-orange transition">// FIRE QUIZ</a>
+        <a href="#events" class="hover:text-ember-orange transition">// SCHEDULE</a>
+        <a href="#blog" class="hover:text-ember-orange transition">// JOURNAL</a>
+        <a href="#reservation" class="hover:text-ember-orange transition">// RESERVE TABLE</a>
+        <a href="#contact" class="hover:text-ember-orange transition">// CONCIERGE</a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="hidden lg:flex items-center gap-6">
+        <!-- Favorites Counter Indicator -->
+        <button id="viewFavoritesBtn" class="relative p-2 hover:text-ember-orange transition" title="Favorites">
+          <i data-lucide="flame" class="w-5 h-5"></i>
+          <span id="favCount" class="absolute -top-1 -right-1 bg-ember-orange text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold scale-0 transition-transform">0</span>
+        </button>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="p-2 hover:text-ember-orange transition" title="Toggle Theme">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+        </button>
+
+        <a href="#reservation" class="px-5 py-2.5 bg-ember-orange hover:bg-ember-orangeDark text-white text-xs font-bold uppercase tracking-wider transition rounded-none">Reserve Slot</a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-4 lg:hidden">
+        <button id="mobileFavBtn" class="relative p-2 text-ember-orange" title="Favorites">
+          <i data-lucide="flame" class="w-5 h-5"></i>
+          <span id="mobileFavCount" class="absolute -top-1 -right-1 bg-ember-orange text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold scale-0">0</span>
+        </button>
+        <button id="mobileThemeToggle" class="p-2 text-ember-orange">
+          <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i>
+        </button>
+        <button id="menuOpenBtn" class="p-2 text-ember-orange">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div id="mobileMenu" class="fixed inset-0 bg-ember-charcoal dark:bg-ember-lightBg z-50 flex flex-col justify-between p-8 transform translate-x-full transition-transform duration-500 ease-out">
+    <div class="flex justify-between items-center">
+      <span class="font-serif text-lg tracking-widest text-ember-orange">EMBER</span>
+      <button id="menuCloseBtn" class="p-2"><i data-lucide="x" class="w-6 h-6"></i></button>
+    </div>
+    
+    <nav class="flex flex-col gap-6 text-xl text-left my-auto text-ember-orange">
+      <a href="#about" class="mobile-link hover:text-white transition">// STORY</a>
+      <a href="#menu" class="mobile-link hover:text-white transition">// MENU</a>
+      <a href="#quiz" class="mobile-link hover:text-white transition">// FIRE QUIZ</a>
+      <a href="#events" class="mobile-link hover:text-white transition">// SCHEDULE</a>
+      <a href="#blog" class="mobile-link hover:text-white transition">// JOURNAL</a>
+      <a href="#reservation" class="mobile-link hover:text-white transition">// RESERVE TABLE</a>
+      <a href="#contact" class="mobile-link hover:text-white transition">// CONCIERGE</a>
+      <a href="#careers" class="mobile-link hover:text-white transition text-base font-sans uppercase tracking-widest">// JOIN ROAST</a>
+    </nav>
+
+    <div class="flex flex-col gap-4">
+      <a href="#reservation" class="w-full text-center py-4 bg-ember-orange text-white text-xs font-bold uppercase tracking-wider hover:bg-ember-orangeDark transition rounded-none">Reserve Slot</a>
+      <p class="text-xs text-center text-ember-ash">1201 Pike St, Seattle • +1 206 555 0122</p>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer Modal -->
+  <div id="favModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex justify-end">
+    <div class="w-full max-w-md bg-black dark:bg-ember-lightBg p-8 h-full shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-ember-orange/25">
+      <div>
+        <div class="flex justify-between items-center border-b border-ember-orange/20 pb-4 mb-6">
+          <h3 class="font-serif text-xl font-bold uppercase text-ember-orange">Ember Saves</h3>
+          <button id="closeFavBtn" class="p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="favItemsList" class="flex flex-col gap-4 overflow-y-auto max-h-[60vh]">
+          <p class="text-ember-ash text-xs italic">Flame select items from the menu card to bookmark them.</p>
+        </div>
+      </div>
+      <div class="border-t border-ember-orange/20 pt-6">
+        <a href="#reservation" id="favReserveBtn" class="block w-full text-center py-3 bg-ember-orange hover:bg-ember-orangeDark text-white text-xs font-bold uppercase tracking-wider transition rounded-none">Confirm Booking</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Happy Hour Sticky Banner -->
+  <div class="bg-ember-orange/10 py-3 text-center text-xs tracking-wider border-b border-ember-orange/25 text-ember-orange font-semibold">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <span class="mx-auto flex items-center gap-2"><i data-lucide="flame" class="w-4 h-4 text-ember-orange animate-pulse"></i> [DAILY SPECIAL: 15:00 - 17:00] 25% OFF COPPER BREWS & SMOKED MEAT BLOCKS.</span>
+      <button onclick="this.parentElement.parentElement.remove()" class="p-1 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen relative flex items-center pt-24 overflow-hidden">
+    <div class="absolute right-0 top-0 w-full lg:w-1/2 h-full bg-ember-orange/5 -z-10 transition-colors"></div>
+    <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Hero Text -->
+      <div class="lg:col-span-7 flex flex-col items-start hero-text-reveal">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange mb-4 block">// FUELED_BY_FIRE //</span>
+        <h1 class="font-serif text-5xl md:text-7xl font-extrabold leading-none mb-6 uppercase tracking-wider">
+          Wood-Fired<br><span class="text-ember-orange glow-text">Craft Coffee.</span>
+        </h1>
+        <p class="text-ember-ash dark:text-ember-charcoal/80 max-w-md leading-relaxed mb-8 text-xs md:text-sm">
+          We roast single-origin beans in custom wood-fired copper drums to unlock bold caramelized berry notes. Bold fire roasts for bold minds.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#menu" class="px-8 py-4 bg-ember-orange text-white hover:bg-ember-orangeDark transition text-xs font-bold uppercase tracking-wider rounded-none shadow-md">[EXPLORE FUELS]</a>
+          <a href="#quiz" class="px-8 py-4 border border-ember-orange hover:bg-ember-orange hover:text-white text-ember-orange transition text-xs font-bold uppercase tracking-wider rounded-none">[FIRE MATCHER]</a>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="lg:col-span-5 relative flex justify-center">
+        <!-- Glowing box border -->
+        <div class="relative w-full max-w-sm aspect-[4/5] bg-black p-4 dark:bg-white shadow-2xl rounded-none border border-ember-orange/20 transform rotate-1 hover:rotate-0 transition duration-500">
+          <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=800&q=80" alt="Roasting coffee fire" class="w-full h-full object-cover filter contrast-125 saturate-[110%]">
+          
+          <div class="absolute -top-4 -right-4 bg-ember-orange text-white text-[9px] uppercase tracking-widest px-3 py-1 font-bold border border-ember-orange">TEMP_94_C</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story Section -->
+  <section id="about" class="py-24 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- Collage of images -->
+      <div class="lg:col-span-6 grid grid-cols-12 gap-4">
+        <div class="col-span-8 aspect-[4/5] overflow-hidden bg-black rounded-none border border-ember-orange/10 p-1">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Copper roaster drums" class="w-full h-full object-cover filter sepia-[15%] contrast-115" loading="lazy">
+        </div>
+        <div class="col-span-4 flex flex-col gap-4 justify-end">
+          <div class="aspect-square overflow-hidden bg-black rounded-none border border-ember-orange/10 p-1">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80" alt="steaming shot" class="w-full h-full object-cover filter contrast-125" loading="lazy">
+          </div>
+          <div class="aspect-[3/4] overflow-hidden bg-black rounded-none border border-ember-orange/10 p-1">
+            <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=400&q=80" alt="welding fire" class="w-full h-full object-cover filter sepia-[10%]" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Story details -->
+      <div class="lg:col-span-6 flex flex-col items-start justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange mb-4">// MISSION CODES</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-extrabold mb-6 uppercase tracking-wider">THE COPPER DRUMS</h2>
+        <p class="text-ember-ash dark:text-ember-charcoal/80 leading-relaxed mb-6 text-xs font-light">
+          We established Ember in Seattle as a dedication to classical copper-drum fire roasting. We believe modern electrical convection roasters strip away the natural caramelized berry notes of organic single-origins.
+        </p>
+        <p class="text-ember-ash dark:text-ember-charcoal/80 leading-relaxed mb-8 text-xs font-light">
+          We source high-grade oak logs to burn, maintaining custom temperature indexes inside heavy cast-iron and copper roasting drums.
+        </p>
+        
+        <!-- Chef Profile Spot -->
+        <div class="flex items-center gap-4 mt-4 border-t border-white/10 pt-6 w-full font-sans">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Roast Master Jack" class="w-14 h-14 rounded-none object-cover border border-ember-orange filter grayscale">
+          <div>
+            <h4 class="font-serif font-bold text-base uppercase text-ember-orange">Jack Emberton</h4>
+            <p class="text-xs text-ember-ash uppercase tracking-wider">Head Roast Operator & Fire Builder</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Counters -->
+  <section class="bg-black border-y border-white/10 py-16 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-ember-orange" id="stat-cups" data-target="43200">0</span>
+        <span class="text-[9px] uppercase tracking-wider font-bold text-ember-copper mt-2">FIRE_ROASTS_COMPLETED</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-ember-orange" id="stat-beans" data-target="14">0</span>
+        <span class="text-[9px] uppercase tracking-wider font-bold text-ember-copper mt-2">COPPER_ROASTERS_ACTIVE</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-ember-orange" id="stat-score" data-target="97">0</span>
+        <span class="text-[9px] uppercase tracking-wider font-bold text-ember-copper mt-2">CARAMEL_SCORE</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-serif text-4xl md:text-5xl font-extrabold text-ember-orange" id="stat-roasts" data-target="4">0</span>
+        <span class="text-[9px] uppercase tracking-wider font-bold text-ember-copper mt-2">OAK_LOG_DRUMS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange">// PROTOCOLS</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase tracking-wide">SYSTEM SPECIFICATIONS</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="flex flex-col items-start border-l-2 border-ember-orange pl-6">
+          <i data-lucide="zap" class="w-8 h-8 text-ember-orange mb-4 animate-pulse"></i>
+          <h3 class="font-serif text-lg font-bold mb-2 uppercase">// OAK FIRE ROASTING</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/80 leading-relaxed font-light">
+            Oak fire logs burn at high consistent outputs to caramelize fruit sugars inside copper cylinders.
+          </p>
+        </div>
+        <div class="flex flex-col items-start border-l-2 border-ember-orange pl-6">
+          <i data-lucide="anvil" class="w-8 h-8 text-ember-orange mb-4"></i>
+          <h3 class="font-serif text-lg font-bold mb-2 uppercase">// CAST BAKERY CHAMBER</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/80 leading-relaxed font-light">
+            Breads pressed in heavy waffle cast ovens under high temperature indices to yield crispy edges.
+          </p>
+        </div>
+        <div class="flex flex-col items-start border-l-2 border-ember-orange pl-6">
+          <i data-lucide="flame" class="w-8 h-8 text-ember-orange mb-4"></i>
+          <h3 class="font-serif text-lg font-bold mb-2 uppercase">// FIRE FLAVOR METRICS</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/80 leading-relaxed font-light">
+            Roast operators analyze humidity parameters daily to lock caramel profiles in single-origins.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coffee Recommendation Quiz -->
+  <section id="quiz" class="py-24 bg-black/40 dark:bg-ember-lightBg/40 scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange">// MATCHMAKER</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase">GENERATE_FIRE_PROFILE</h2>
+        <p class="text-ember-ash dark:text-ember-charcoal/80 text-xs mt-3">Select options to lock with specific copper drum roasts.</p>
+      </div>
+
+      <!-- Quiz Box Container -->
+      <div class="bg-black dark:bg-white border border-ember-orange/35 p-8 rounded-none shadow-2xl min-h-[350px] flex flex-col justify-between transition-all duration-500">
+        
+        <!-- Step Indicator -->
+        <div class="flex justify-between items-center text-xs tracking-wider uppercase font-semibold text-ember-ash mb-6">
+          <span id="quizStepText">Question 1 of 3</span>
+          <div class="flex gap-2">
+            <span class="w-6 h-1 bg-ember-orange transition-all" id="barStep1"></span>
+            <span class="w-6 h-1 bg-white/10 dark:bg-black/10 transition-all" id="barStep2"></span>
+            <span class="w-6 h-1 bg-white/10 dark:bg-black/10 transition-all" id="barStep3"></span>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="quizQuestionBody" class="my-auto">
+          <h3 class="font-serif text-xl font-bold mb-6 uppercase text-ember-orange">SELECT ROAST FIRE TEMPERATURE:</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button class="quiz-option text-left px-5 py-4 border border-ember-orange/20 hover:border-ember-orange rounded-none transition text-xs uppercase tracking-widest" data-val="dark">
+              <span>Deep wood charcoal fire (Bold espresso)</span>
+            </button>
+            <button class="quiz-option text-left px-5 py-4 border border-ember-orange/20 hover:border-ember-orange rounded-none transition text-xs uppercase tracking-widest" data-val="medium">
+              <span>Caramelized ash fire (Sweet berry brew)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between items-center border-t border-white/10 dark:border-black/10 pt-6 mt-8">
+          <button id="quizPrevBtn" class="px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-ember-ash hover:text-white transition disabled:opacity-30" disabled>
+            <i data-lucide="arrow-left" class="w-4 h-4 inline-block mr-1"></i> Back
+          </button>
+          <span class="text-xs text-ember-ash/50 italic">Execute step to proceed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cafe Menu Section -->
+  <section id="menu" class="py-24 md:py-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      
+      <!-- Title & Search -->
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange">// DIRECTORY</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-extrabold mt-2 uppercase">THE FUEL DICTIONARY</h2>
+        </div>
+        
+        <!-- Live Search Bar -->
+        <div class="relative w-full lg:w-80">
+          <input type="text" id="menuSearch" placeholder="Query menu database..." class="w-full pl-10 pr-4 py-3 bg-black dark:bg-white border border-ember-orange/35 focus:border-ember-orange focus:outline-none text-xs rounded-none transition uppercase tracking-wider font-semibold text-ember-orange">
+          <i data-lucide="search" class="w-4 h-4 text-ember-orange absolute left-3.5 top-3.5"></i>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-3 border-b border-white/10 pb-6 mb-12">
+        <button class="menu-tab active px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition" data-cat="all">Show All</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-ember-ash hover:text-ember-orange" data-cat="coffee">Specialty Coffee</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-ember-ash hover:text-ember-orange" data-cat="breakfast">Breakfast</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-ember-ash hover:text-ember-orange" data-cat="lunch">Lunch</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-ember-ash hover:text-ember-orange" data-cat="desserts">Desserts</button>
+        <button class="menu-tab px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition text-ember-ash hover:text-ember-orange" data-cat="drinks">Drinks</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuGrid">
+        <!-- Coffee Items -->
+        <div class="menu-card bg-black dark:bg-white border border-white/5 p-6 rounded-none shadow-sm group hover:border-ember-orange transition duration-300" data-category="coffee" data-name="organic fire roasted espresso">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-ember-orange text-ember-orange px-2.5 py-1 font-semibold">FIRE_PULL</span>
+            <button class="fav-heart-btn p-1 text-ember-ash hover:text-ember-orange transition" data-id="1">
+              <i data-lucide="flame" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-ember-orange group-hover:text-white dark:group-hover:text-black transition duration-300">Fire Espresso</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 mb-4 font-light">Oak-fired roast double shot espresso. Heavy wood caramelized crema, low acidity.</p>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-ember-orange">$4.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-ember-ash">Double shot</span>
+          </div>
+        </div>
+
+        <div class="menu-card bg-black dark:bg-white border border-white/5 p-6 rounded-none shadow-sm group hover:border-ember-orange transition duration-300" data-category="coffee" data-name="slow ember cold brew nitro">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-ember-orange text-ember-orange px-2.5 py-1 font-semibold">SLOW_DRIP</span>
+            <button class="fav-heart-btn p-1 text-ember-ash hover:text-ember-orange transition" data-id="2">
+              <i data-lucide="flame" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-ember-orange group-hover:text-white dark:group-hover:text-black transition duration-300">Ember Cold Brew</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 mb-4 font-light">12-hour cold brew infused with organic dark cocoa beans. Served chilled.</p>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-ember-orange">$6.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-ember-ash">16 Oz</span>
+          </div>
+        </div>
+
+        <!-- Breakfast Items -->
+        <div class="menu-card bg-black dark:bg-white border border-white/5 p-6 rounded-none shadow-sm group hover:border-ember-orange transition duration-300" data-category="breakfast" data-name="smoked bacon brick waffle">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-ember-orange text-ember-orange px-2.5 py-1 font-semibold">CAST_OVEN</span>
+            <button class="fav-heart-btn p-1 text-ember-ash hover:text-ember-orange transition" data-id="3">
+              <i data-lucide="flame" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-ember-orange group-hover:text-white dark:group-hover:text-black transition duration-300">Smoked Waffle Block</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 mb-4 font-light">Thick organic waffle block pressed in cast irons, served with maple syrup and slab butter.</p>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-ember-orange">$13.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-ember-ash">High energy</span>
+          </div>
+        </div>
+
+        <!-- Lunch Items -->
+        <div class="menu-card bg-black dark:bg-white border border-white/5 p-6 rounded-none shadow-sm group hover:border-ember-orange transition duration-300" data-category="lunch" data-name="charcoal pressed steak panini block">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-ember-orange text-ember-orange px-2.5 py-1 font-semibold">BRICK_PRESSED</span>
+            <button class="fav-heart-btn p-1 text-ember-ash hover:text-ember-orange transition" data-id="4">
+              <i data-lucide="flame" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-ember-orange group-hover:text-white dark:group-hover:text-black transition duration-300">Charcoal Steak Block</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 mb-4 font-light">Thinly sliced hot steak, smoked gouda cheese, grilled onions, and ash pepper sauce.</p>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-ember-orange">$16.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-ember-ash">Shift Lunch</span>
+          </div>
+        </div>
+
+        <!-- Desserts -->
+        <div class="menu-card bg-black dark:bg-white border border-white/5 p-6 rounded-none shadow-sm group hover:border-ember-orange transition duration-300" data-category="desserts" data-name="ash chocolate fudge cake block">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-ember-orange text-ember-orange px-2.5 py-1 font-semibold">BURNED</span>
+            <button class="fav-heart-btn p-1 text-ember-ash hover:text-ember-orange transition" data-id="5">
+              <i data-lucide="flame" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-ember-orange group-hover:text-white dark:group-hover:text-black transition duration-300">Ash Chocolate Cake</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 mb-4 font-light">Fudge chocolate cake coated in activated organic charcoal dust and dark syrup.</p>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-ember-orange">$8.50</span>
+            <span class="text-[10px] uppercase tracking-widest text-ember-ash">Heavy slab</span>
+          </div>
+        </div>
+
+        <!-- Drinks -->
+        <div class="menu-card bg-black dark:bg-white border border-white/5 p-6 rounded-none shadow-sm group hover:border-ember-orange transition duration-300" data-category="drinks" data-name="spiced ginger tonic copper drink">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-[10px] uppercase tracking-widest border border-ember-orange text-ember-orange px-2.5 py-1 font-semibold">TONIC</span>
+            <button class="fav-heart-btn p-1 text-ember-ash hover:text-ember-orange transition" data-id="6">
+              <i data-lucide="flame" class="w-5 h-5 fill-transparent"></i>
+            </button>
+          </div>
+          <h3 class="font-serif text-lg font-bold uppercase tracking-wider text-ember-orange group-hover:text-white dark:group-hover:text-black transition duration-300">Spiced Ginger Tonic</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 mb-4 font-light font-light">Pressed organic ginger extract, sparkling tonic water, and charred orange rind.</p>
+          <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-auto">
+            <span class="font-mono text-sm font-semibold text-ember-orange">$6.00</span>
+            <span class="text-[10px] uppercase tracking-widest text-ember-ash">Zero alcohol</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Image Gallery -->
+  <section class="py-24 bg-black/40 dark:bg-ember-lightBg/40 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange">// FIRE_LOGS</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase">THE COPPER PIPELINE</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="galleryGrid">
+        <div class="aspect-square overflow-hidden bg-black rounded-none border border-white/5 cursor-zoom-in relative group p-1">
+          <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="press fire" class="w-full h-full object-cover filter contrast-125 hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-black rounded-none border border-white/5 cursor-zoom-in relative group p-1">
+          <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80" alt="wood logs" class="w-full h-full object-cover filter grayscale contrast-150 hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-black rounded-none border border-white/5 cursor-zoom-in relative group p-1">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="copper roaster" class="w-full h-full object-cover filter contrast-110 hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+        <div class="aspect-square overflow-hidden bg-black rounded-none border border-white/5 cursor-zoom-in relative group p-1">
+          <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&w=600&q=80" alt="hot coffee pour" class="w-full h-full object-cover filter sepia-[5%] hover:scale-105 transition duration-500" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 bg-black/98 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-6">
+    <button id="closeLightbox" class="absolute top-6 right-6 text-white hover:text-ember-orange transition"><i data-lucide="x" class="w-8 h-8"></i></button>
+    <img id="lightboxImg" src="" alt="Zoomed view" class="max-w-full max-h-[85vh] object-contain border border-white/10 shadow-2xl">
+  </div>
+
+  <!-- Reviews / Testimonials Carousel -->
+  <section class="py-24 md:py-32 overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange">// REVIEWS</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase">FIRE REVIEWS</h2>
+      </div>
+
+      <!-- Testimonial Slider -->
+      <div class="relative">
+        <div class="flex transition-transform duration-500 ease-in-out" id="carouselTrack" style="transform: translateX(0%);">
+          <div class="w-full shrink-0 px-4 text-center">
+            <p class="font-serif text-lg md:text-xl italic leading-relaxed text-ember-orange uppercase tracking-wider">
+              "THE OAK FIRE ROAST IS OUTSTANDING. THE caramelized berry notes are clean and lack standard acid defects."
+            </p>
+            <h4 class="font-bold text-xs uppercase tracking-widest mt-6">Sandra Vance</h4>
+            <p class="text-[10px] text-ember-ash uppercase mt-1">Lead Sommelier</p>
+          </div>
+          <div class="w-full shrink-0 px-4 text-center">
+            <p class="font-serif text-lg md:text-xl italic leading-relaxed text-ember-orange uppercase tracking-wider">
+              "HEAVY COPPER ROASTERS INTERIOR. AN EXCELLENT ENVIRONMENT TO DRINK STOUT AND CONCENTRATE."
+            </p>
+            <h4 class="font-bold text-xs uppercase tracking-widest mt-6">Jack Vance</h4>
+            <p class="text-[10px] text-ember-ash uppercase mt-1">Lead Systems Engineer</p>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex justify-center gap-4 mt-12">
+          <button id="prevReviewBtn" class="p-2 border border-white/10 hover:border-ember-orange rounded-none transition text-ember-orange"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <button id="nextReviewBtn" class="p-2 border border-white/10 hover:border-ember-orange rounded-none transition text-ember-orange"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Calendar & FAQ -->
+  <section id="events" class="py-24 bg-black/40 dark:bg-ember-lightBg/40 scroll-mt-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Event Calendar (Left) -->
+      <div class="lg:col-span-6">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange">// agenda</span>
+        <h2 class="font-serif text-3xl font-bold mt-2 mb-8 uppercase tracking-wider">WEEKLY SCHEDULES</h2>
+        
+        <div class="flex flex-col gap-6">
+          <div class="flex gap-6 pb-6 border-b border-white/10">
+            <div class="text-center min-w-[50px]">
+              <span class="block text-2xl font-serif font-extrabold text-ember-orange">16</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-ember-ash">Jan</span>
+            </div>
+            <div>
+              <h4 class="font-serif font-bold text-base uppercase text-ember-orange">Copper Roaster Calibration shift</h4>
+              <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 mt-1">Calibrate roast curves. Profile caramelized berry notes with head roaster Jack.</p>
+              <span class="text-[10px] uppercase tracking-wider bg-ember-orange/10 text-ember-orange px-2 py-0.5 mt-2 inline-block font-bold">18:00 - 20:00 • $35 Ticket</span>
+            </div>
+          </div>
+
+          <div class="flex gap-6 pb-6 border-b border-white/10">
+            <div class="text-center min-w-[50px]">
+              <span class="block text-2xl font-serif font-extrabold text-ember-orange">30</span>
+              <span class="block text-[10px] uppercase font-bold tracking-widest text-ember-ash">Jan</span>
+            </div>
+            <div>
+              <h4 class="font-serif font-bold text-base uppercase text-ember-orange">Fireside acoustic Session</h4>
+              <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 mt-1">Live fireside acoustic sets, roasted beef panini cuts, and slow cold brew options.</p>
+              <span class="text-[10px] uppercase tracking-wider bg-ember-orange/10 text-ember-orange px-2 py-0.5 mt-2 inline-block font-bold">20:00 - Late • FREE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion (Right) -->
+      <div class="lg:col-span-6">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange">// SPECIFICATIONS</span>
+        <h2 class="font-serif text-3xl font-bold mt-2 mb-8 uppercase tracking-wider">FAQ_SYSTEMS</h2>
+        
+        <div class="flex flex-col gap-4">
+          <div class="border-b border-white/10 pb-4">
+            <button class="faq-trigger w-full text-left flex justify-between items-center py-2 font-serif font-bold text-xs uppercase tracking-wider text-ember-orange">
+              <span>What is a copper fire roast?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-ember-orange transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+              <p class="text-xs text-ember-ash dark:text-ember-charcoal/75 mt-2 leading-relaxed font-light">
+                Roasting in wood-fired copper cylinders distributes heat evenly. This isolates caramelized fruit sugars and limits sour acidity.
+              </p>
+            </div>
+          </div>
+          <div class="border-b border-white/10 pb-4">
+            <button class="faq-trigger w-full text-left flex justify-between items-center py-2 font-serif font-bold text-xs uppercase tracking-wider text-ember-orange">
+              <span>Do you provide high-speed connections?</span>
+              <i data-lucide="plus" class="w-4 h-4 text-ember-orange transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+              <p class="text-xs text-ember-ash dark:text-ember-charcoal/75 mt-2 leading-relaxed font-light">
+                Yes! All stations have fast fiber wifi access points for developers and designers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal/Blog Section -->
+  <section id="blog" class="py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange">// OPERATIONS JOURNAL</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold mt-2 uppercase tracking-wide">ROASTERY SYSTEM DIARIES</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="bg-black dark:bg-white border border-white/5 rounded-none overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-black p-1">
+            <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=500&q=80" alt="cupping dark javas" class="w-full h-full object-cover filter sepia-[15%] group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-ember-orange">Roasts • 6 Min Read</span>
+            <h3 class="font-serif text-sm font-bold uppercase tracking-wider mt-2 text-ember-orange group-hover:text-white dark:group-hover:text-black transition"><a href="#">Copper Drum Heat Curves</a></h3>
+            <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 font-light">How wood-fire fuels maintain high temperature consistency across roast batches.</p>
+          </div>
+        </article>
+        <article class="bg-black dark:bg-white border border-white/5 rounded-none overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-black p-1">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=500&q=80" alt="restoring brick oven" class="w-full h-full object-cover filter grayscale group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-ember-orange">Builds • 8 Min Read</span>
+            <h3 class="font-serif text-sm font-bold uppercase tracking-wider mt-2 text-ember-orange group-hover:text-white dark:group-hover:text-black transition"><a href="#">Rebuilding Cast Waffle Ovens</a></h3>
+            <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 font-light">The reconstruction project of our oak-fueled cast ovens.</p>
+          </div>
+        </article>
+        <article class="bg-black dark:bg-white border border-white/5 rounded-none overflow-hidden group">
+          <div class="aspect-[16/10] overflow-hidden bg-black p-1">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=500&q=80" alt="espresso pressure" class="w-full h-full object-cover filter contrast-125 group-hover:scale-105 transition duration-500" loading="lazy">
+          </div>
+          <div class="p-6">
+            <span class="text-[9px] uppercase tracking-widest font-semibold text-ember-orange">Engines • 4 Min Read</span>
+            <h3 class="font-serif text-sm font-bold uppercase tracking-wider mt-2 text-ember-orange group-hover:text-white dark:group-hover:text-black transition"><a href="#">Fireside Extraction Pressures</a></h3>
+            <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 leading-relaxed mt-2 font-light">Analyzing why 10-bar extraction profiles build clean crema values.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section id="reservation" class="py-24 bg-black/40 dark:bg-ember-lightBg/40 border-t border-white/10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Copy -->
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange mb-4">// BOOKINGS</span>
+        <h2 class="font-serif text-3xl md:text-5xl font-extrabold mb-6 uppercase tracking-wider">RESERVE ROASTERY TABLE</h2>
+        <p class="text-ember-ash dark:text-ember-charcoal/80 leading-relaxed text-xs mb-6 font-light">
+          Book dedicated roastery tables or study desks. Fast wifi and copper table configurations. Walk-ins open at the main roastery bar.
+        </p>
+        
+        <div class="flex items-center gap-4 text-xs font-semibold uppercase tracking-wider text-ember-orange">
+          <span>OAK WOOD FIRES</span>
+          <span>•</span>
+          <span>COPPER DRUM EXTRACTIONS</span>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="lg:col-span-7 bg-black dark:bg-white p-8 border border-ember-orange/35 rounded-none shadow-2xl relative">
+        <div id="bookingSuccess" class="absolute inset-0 bg-black dark:bg-white z-10 flex flex-col items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-500">
+          <div class="w-16 h-16 border border-ember-orange flex items-center justify-center text-ember-orange mb-6 animate-bounce">
+            <i data-lucide="check"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold uppercase text-ember-orange mb-2">TABLE_SECURED</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 text-center max-w-sm leading-relaxed mb-6 font-light">Your table shift has been initialized. Access tokens dispatched to your email.</p>
+          <button id="bookingResetBtn" class="px-6 py-2.5 bg-ember-orange text-white text-xs font-semibold uppercase tracking-wider transition rounded-none hover:bg-ember-orangeDark">BOOK ANOTHER SLOT</button>
+        </div>
+
+        <form id="reservationForm" class="flex flex-col gap-6" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="resName" class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-2">Guest Name</label>
+              <input type="text" id="resName" class="border border-ember-orange/20 bg-black/40 dark:bg-ember-lightBg focus:border-ember-orange focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Name is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resEmail" class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-2">Data Email</label>
+              <input type="email" id="resEmail" class="border border-ember-orange/20 bg-black/40 dark:bg-ember-lightBg focus:border-ember-orange focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Valid email is required</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex flex-col">
+              <label for="resDate" class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-2">Operation Date</label>
+              <input type="date" id="resDate" class="border border-ember-orange/20 bg-black/40 dark:bg-ember-lightBg focus:border-ember-orange focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Date is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resTime" class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-2">Select Slot</label>
+              <select id="resTime" class="border border-ember-orange/20 bg-black/40 dark:bg-ember-lightBg focus:border-ember-orange focus:outline-none p-3 text-xs rounded-none transition" required>
+                <option value="">Select...</option>
+                <option value="08:00">08:00 (SHIFT 1)</option>
+                <option value="12:00">12:00 (SHIFT 2)</option>
+                <option value="16:00">16:00 (SHIFT 3)</option>
+                <option value="19:00">19:00 (SHIFT 4)</option>
+              </select>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Select slot</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="resGuests" class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-2">Crew Size</label>
+              <select id="resGuests" class="border border-ember-orange/20 bg-black/40 dark:bg-ember-lightBg focus:border-ember-orange focus:outline-none p-3 text-xs rounded-none transition" required>
+                <option value="">Select...</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 Persons</option>
+                <option value="4">4 Persons</option>
+                <option value="6">Command (5+)</option>
+              </select>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Select crew count</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-ember-orange hover:bg-ember-orangeDark text-white transition text-xs font-bold uppercase tracking-wider rounded-none">
+            INITIALIZE TABLE SLOT
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loyalty Program & Gift Card Section -->
+  <section class="py-24 bg-black border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 text-cyber-text">
+      <!-- Loyalty Program -->
+      <div class="p-8 border border-white/5 bg-black/40 rounded-none flex flex-col justify-between">
+        <div>
+          <i data-lucide="shield" class="w-8 h-8 text-ember-orange mb-4"></i>
+          <h3 class="font-serif text-lg font-bold text-ember-orange uppercase tracking-wider mb-2">EMBER VISIT CYCLES</h3>
+          <p class="text-xs text-ember-ash leading-relaxed mb-6 font-light">Compile visit stamps. 8 completed cycles yields a complimentary copper roasted coffee capsule.</p>
+        </div>
+        
+        <div class="bg-black p-5 border border-white/5 rounded-none flex justify-between items-center">
+          <div class="flex gap-2" id="loyaltyStamps">
+            <span class="w-6 h-6 rounded-none border border-ember-orange flex items-center justify-center text-[10px] bg-ember-orange text-white font-bold">1</span>
+            <span class="w-6 h-6 rounded-none border border-ember-orange flex items-center justify-center text-[10px] bg-ember-orange text-white font-bold">2</span>
+            <span class="w-6 h-6 rounded-none border border-white/20 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-none border border-white/20 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-none border border-white/20 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-none border border-white/20 flex items-center justify-center text-[10px]"></span>
+            <span class="w-6 h-6 rounded-none border border-white/20 flex items-center justify-center text-[10px]"><i data-lucide="flame" class="w-3 h-3 text-ember-orange"></i></span>
+          </div>
+          <button id="addStampBtn" class="px-4 py-2 border border-ember-orange text-[9px] uppercase font-bold tracking-widest text-ember-orange hover:text-white transition">Verify Cycle</button>
+        </div>
+      </div>
+
+      <!-- Gift Cards -->
+      <div class="p-8 border border-white/5 bg-black/40 rounded-none flex flex-col justify-between">
+        <div>
+          <i data-lucide="credit-card" class="w-8 h-8 text-ember-orange mb-4"></i>
+          <h3 class="font-serif text-lg font-bold text-ember-orange uppercase tracking-wider mb-2">FIRE VOUCHERS</h3>
+          <p class="text-xs text-ember-ash leading-relaxed mb-6 font-light">Send wood-fired roastery gift vouchers to friends for online products.</p>
+        </div>
+        
+        <div class="flex gap-3 font-sans">
+          <button class="gift-val-btn px-4 py-2 bg-black border border-ember-orange text-[10px] font-mono text-ember-orange font-bold">$25</button>
+          <button class="gift-val-btn px-4 py-2 bg-black border border-white/10 text-[10px] font-mono text-ember-ash">$50</button>
+          <button class="gift-val-btn px-4 py-2 bg-black border border-white/10 text-[10px] font-mono text-ember-ash">$100</button>
+          <button id="buyGiftBtn" class="ml-auto px-5 py-2 bg-ember-orange text-white text-[9px] uppercase font-bold tracking-widest transition rounded-none hover:bg-ember-orangeDark">Purchase</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Careers -->
+  <section id="careers" class="py-24 bg-black/40 dark:bg-ember-lightBg/40 border-t border-white/10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange mb-4">// JOIN TEAM</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-extrabold uppercase tracking-wider mb-6">FIRESIDE BARISTAS REQUIRED</h2>
+        <p class="text-ember-ash dark:text-ember-charcoal/80 leading-relaxed text-xs mb-6 font-light">
+          We seek certified copper roast operators and high-heat barista support.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <div class="p-6 bg-black dark:bg-white border border-white/5 rounded-none flex justify-between items-center group hover:border-ember-orange transition duration-300">
+          <div>
+            <h4 class="font-serif font-bold text-base text-ember-orange uppercase tracking-wider">Copper Roast Apprentice</h4>
+            <p class="text-xs text-ember-ash dark:text-ember-charcoal/60 mt-1">Seattle • Full-Time</p>
+          </div>
+          <a href="#contact" class="px-4 py-2 border border-white/10 group-hover:border-ember-orange text-[10px] uppercase font-bold tracking-widest text-ember-orange hover:text-white transition">Apply</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Concierge -->
+  <section id="contact" class="py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <!-- Info and Map -->
+      <div class="lg:col-span-5 flex flex-col justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-ember-orange mb-4">// CONCIERGE</span>
+          <h2 class="font-serif text-3xl font-bold uppercase tracking-wide mb-6">SYSTEM CONTACTS</h2>
+          
+          <div class="flex flex-col gap-4 text-xs mb-8 text-ember-ash dark:text-ember-charcoal/85">
+            <p class="flex items-start gap-3"><i data-lucide="map-pin" class="text-ember-orange shrink-0 mt-0.5 w-4 h-4"></i> 1201 Pike St, Seattle, WA 98101</p>
+            <p class="flex items-start gap-3"><i data-lucide="phone" class="text-ember-orange shrink-0 mt-0.5 w-4 h-4"></i> +1 206 555 0122</p>
+            <p class="flex items-start gap-3"><i data-lucide="mail" class="text-ember-orange shrink-0 mt-0.5 w-4 h-4"></i> control@emberroastery.com</p>
+            <p class="flex items-start gap-3"><i data-lucide="clock" class="text-ember-orange shrink-0 mt-0.5 w-4 h-4"></i> Roastery Shifts: 06:30 - 21:00 Daily</p>
+          </div>
+        </div>
+
+        <!-- Google Maps Styled Visualizer -->
+        <div class="w-full aspect-[16/10] bg-black rounded-none border border-white/5 flex items-center justify-center relative overflow-hidden group shadow-2xl p-2">
+          <div class="absolute inset-0 bg-[radial-gradient(#E55825_1px,transparent_1px)] [background-size:20px_20px] opacity-25"></div>
+          
+          <svg class="absolute inset-0 w-full h-full stroke-ember-orange/15" viewBox="0 0 200 100" fill="none">
+            <path d="M-10,30 L210,30" stroke-width="1.5" />
+            <path d="M-10,70 L210,70" stroke-width="1.5" />
+            <path d="M50,-10 L50,110" stroke-width="1.5" />
+          </svg>
+
+          <!-- Pin -->
+          <div class="relative z-10 flex flex-col items-center group-hover:scale-105 transition duration-300">
+            <div class="w-8 h-8 bg-ember-orange text-white rounded-none flex items-center justify-center shadow-lg border border-black"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+            <span class="text-[9px] uppercase tracking-widest font-bold bg-black text-ember-orange px-2.5 py-0.5 rounded-none shadow mt-2 border border-black">EMBER ROAST</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Message Form -->
+      <div class="lg:col-span-7 bg-black dark:bg-white p-8 border border-ember-orange/30 rounded-none shadow-2xl relative flex flex-col justify-between">
+        
+        <div id="contactSuccess" class="absolute inset-0 bg-black dark:bg-white z-10 flex flex-col items-center justify-center p-8 opacity-0 pointer-events-none transition-opacity duration-500">
+          <div class="w-12 h-12 border border-ember-orange text-ember-orange flex items-center justify-center mb-4"><i data-lucide="send" class="w-5 h-5"></i></div>
+          <h3 class="font-serif text-xl font-bold text-ember-orange mb-2">TRANSMISSION_COMPLETE</h3>
+          <p class="text-xs text-ember-ash dark:text-ember-charcoal/70 text-center max-w-xs leading-relaxed font-light">System log updated. Roastery squad will reply.</p>
+        </div>
+
+        <form id="contactForm" class="flex flex-col gap-6" novalidate>
+          <h3 class="font-serif text-xl font-bold text-ember-orange border-b border-white/10 pb-4 mb-2 uppercase tracking-widest">SYSTEM INQUIRY</h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="contactName" class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-2">Guest Name</label>
+              <input type="text" id="contactName" class="border border-ember-orange/20 bg-black/40 dark:bg-ember-lightBg focus:border-ember-orange focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Name is required</span>
+            </div>
+            <div class="flex flex-col">
+              <label for="contactEmail" class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-2">Data Email</label>
+              <input type="email" id="contactEmail" class="border border-ember-orange/20 bg-black/40 dark:bg-ember-lightBg focus:border-ember-orange focus:outline-none p-3 text-xs rounded-none transition" required>
+              <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Valid email is required</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col">
+            <label for="contactMsg" class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-2">Inquiry Details</label>
+            <textarea id="contactMsg" rows="5" class="border border-ember-orange/20 bg-black/40 dark:bg-ember-lightBg focus:border-ember-orange focus:outline-none p-3 text-xs rounded-none transition resize-none" required></textarea>
+            <span class="error-msg text-[9px] text-red-500 mt-1 opacity-0 transition-opacity">Message detail is required</span>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-ember-orange text-white hover:bg-ember-orangeDark transition text-xs font-bold uppercase tracking-wider rounded-none">RUN TRANSMISSION</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-ember-ash py-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/5 pb-12">
+      <div>
+        <h4 class="font-serif text-base tracking-widest text-ember-orange mb-4 uppercase">EMBER ROASTERY</h4>
+        <p class="text-xs leading-relaxed max-w-xs font-light">
+          A premium wood-fired craft coffee roastery in Seattle. Oak fire roasting, copper drum extractions, and smoked meat blocks.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h5 class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-4">CRONS</h5>
+        <div class="flex flex-col gap-2.5 text-xs text-ember-ash">
+          <a href="#about" class="hover:text-white transition">// STORY</a>
+          <a href="#menu" class="hover:text-white transition">// MENU</a>
+          <a href="#quiz" class="hover:text-white transition">// FIRE QUIZ</a>
+          <a href="#events" class="hover:text-white transition">// SCHEDULE</a>
+          <a href="#careers" class="hover:text-white transition">// JOIN ROAST</a>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="md:col-span-2 font-sans">
+        <h5 class="text-[9px] uppercase tracking-widest font-bold text-ember-orange mb-4">DISPATCH CONDUIT</h5>
+        <p class="text-xs leading-relaxed mb-4 max-w-sm font-light text-ember-ash">Subscribe to receive roastery heat logs, curve calibrations, and promo releases.</p>
+        
+        <form id="newsletterForm" class="flex max-w-sm" novalidate>
+          <input type="email" id="newsEmail" placeholder="Your Email" class="w-full bg-black/40 border border-white/10 focus:border-ember-orange focus:outline-none px-4 text-xs text-white uppercase tracking-widest font-bold rounded-none">
+          <button type="submit" class="px-6 py-3 bg-ember-orange text-white hover:bg-ember-orangeDark text-[9px] uppercase font-bold tracking-widest rounded-none transition shrink-0">REGISTER</button>
+        </form>
+        <span id="newsSuccess" class="text-[9px] text-ember-orange mt-2 inline-block opacity-0 transition-opacity uppercase font-semibold">Registered. Conduit connected.</span>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[9px] uppercase tracking-widest font-semibold text-ember-ash/40">
+      <p>© 2026 Ember Roastery. All Rights Reserved. Systems compiled daily.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-ember-orange transition">@emberroastery.sea</a>
+        <a href="#" class="hover:text-ember-orange transition">/emberroastery.sea</a>
+        <a href="#" class="hover:text-ember-orange transition">ROAST_LOGS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Utility Controls -->
+  <div class="fixed bottom-6 left-6 z-40 flex flex-col gap-3">
+    <!-- Back To Top Button -->
+    <button id="backToTop" class="w-10 h-10 bg-ember-orange text-white rounded-none flex items-center justify-center shadow-lg transform translate-y-20 scale-0 opacity-0 transition-all duration-300 border border-ember-orange/40" title="Back To Top">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/12065550122" target="_blank" class="w-12 h-12 bg-black text-ember-orange border border-ember-orange rounded-none flex items-center justify-center shadow-lg hover:scale-105 transition-transform" title="Chat on WhatsApp">
+      <i data-lucide="message-square" class="w-5 h-5"></i>
+    </a>
+    <!-- Floating Call -->
+    <a href="tel:+12065550122" class="w-12 h-12 bg-ember-orange text-white rounded-none flex items-center justify-center shadow-lg hover:scale-105 transition-transform" title="Control Desk">
+      <i data-lucide="phone" class="w-5 h-5"></i>
+    </a>
+  </div>
+
+  <!-- Custom Script -->
+  <script src="app.js"></script>
+</body>
+</html>

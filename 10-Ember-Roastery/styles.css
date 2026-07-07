@@ -1,0 +1,67 @@
+/* Custom Styles for Ember Roastery */
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #11100F;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #E55825;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C23D0D;
+}
+
+/* Active Menu Tab State */
+.menu-tab.active {
+  border-bottom: 2px solid #E55825;
+  color: #E55825 !important;
+}
+.dark .menu-tab.active {
+  color: #C23D0D !important;
+  border-bottom: 2px solid #C23D0D;
+}
+
+/* Quiz Options Selected State */
+.quiz-option.selected {
+  border-color: #E55825;
+  background-color: rgba(229, 88, 37, 0.08);
+}
+.quiz-option.selected span {
+  color: #E55825;
+}
+
+/* Form validation styling */
+input:invalid.touched, select:invalid.touched, textarea:invalid.touched {
+  border-color: #ef4444;
+}
+input:invalid.touched + .error-msg, select:invalid.touched + .error-msg, textarea:invalid.touched + .error-msg {
+  opacity: 1;
+}
+
+/* Glow Text Effect */
+.glow-text {
+  text-shadow: 0 0 10px rgba(229, 88, 37, 0.5), 0 0 20px rgba(229, 88, 37, 0.3);
+}
+
+/* Fade In Animations */
+.hero-text-reveal {
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
